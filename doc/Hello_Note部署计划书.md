@@ -195,8 +195,7 @@ Hello!Note/
 ├── HelloNote-Frontend
 |   |── .env.production
 |   |── .env.development
-|   ├── dist/
-|   └── index.html
+|   └── dist/
 ├── HelloNote-Backend
 |   ├── .env              # 环境变量（DATABASE_URL、JWT_SECRET 等）
 |   ├── .env.example      # 环境变量模板
