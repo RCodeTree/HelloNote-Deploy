@@ -193,11 +193,13 @@ uv run uvicorn 项目中具体 main.py 所在的模块 --host 服务器IP地址 
 ``` bash
 Hello!Note/
 ├── HelloNote-Frontend
-|   |── .env.production
-|   |── .env.development
-|   └── dist/
+|   ├── .env              # 环境变量（生产）
+|   ├── .env.development  # 环境变量（开发）
+|   ├── .env.example      # 环境变量模板
+|   └── dist/             # 构建产物
 ├── HelloNote-Backend
 |   ├── .env              # 环境变量（DATABASE_URL、JWT_SECRET 等）
+|   ├── .env.development  # 环境变量（开发）
 |   ├── .env.example      # 环境变量模板
 |   ├── app/              # 应用源码
 |   |── main.py           # 应用入口
@@ -239,7 +241,7 @@ Hello!Note/
 -   不要把生产环境 `.env` 上传到公开仓库。
 -   生产密钥应使用足够强的随机值，并妥善保管。
 
---- 
+---
 
 #### 2.2 数据库准备
 -   [ ] 数据库表结构检查。
@@ -259,7 +261,7 @@ Hello!Note/
 -   需要远程管理时，优先使用 SSH 隧道或受控 VPN。
 -   不要让应用使用 MySQL `root` 账号。
 
---- 
+---
 
 #### 2.3 文件上传与存储
 `说明:` 
