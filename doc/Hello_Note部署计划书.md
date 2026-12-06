@@ -191,7 +191,7 @@ uv run uvicorn 项目中具体 main.py 所在的模块 --host 服务器IP地址 
 #### 2.1 服务器内部基本项目结构 --- 后期的服务器配置
 `主路径: ~/`
 ``` bash
-Hello!Note/
+HelloNote/
 ├── HelloNote-Frontend
 |   ├── .env              # 环境变量（生产）
 |   ├── .env.development  # 环境变量（开发）
