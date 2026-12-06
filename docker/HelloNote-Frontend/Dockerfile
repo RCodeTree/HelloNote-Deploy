@@ -11,10 +11,9 @@ WORKDIR /HelloNote-Frontend
 COPY package*.json pnpm-lock.yaml ./
 RUN pnpm ci
 
-# VITE_ 变量会被编译进前端代码，由 CI 通过 --build-arg 注入
-ARG VITE_API_BASE_URL=/api/v1
-ENV VITE_API_BASE_URL=${VITE_API_BASE_URL}
-
+# VITE_ 变量在构建期由 Vite 从 .env.production 读取并编译进前端代码。
+# .env 不进 Git，但需进入构建上下文（见 .dockerignore）；
+# CI 构建前由 Secrets 生成该文件即可。
 COPY . .
 RUN pnpm build
 

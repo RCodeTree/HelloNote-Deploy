@@ -14,15 +14,14 @@ WORKDIR /HelloNote-backend
 COPY --from=backend_builder /HelloNote-backend/.venv ./.venv
 COPY . .
 
-# 生产运行配置：关闭调试与演示数据播种，日志实时输出
-ENV APP_ENV=production \
-    SEED_DEMO_USER=false \
-    PYTHONDONTWRITEBYTECODE=1 \
+# 运行时优化（非应用配置，不覆盖 .env 中的业务配置）
+ENV PYTHONDONTWRITEBYTECODE=1 \
     PYTHONUNBUFFERED=1
 
-# 上传目录独立于代码目录，声明为数据卷：容器重建不丢失头像文件
+# 应用配置（DATABASE_URL / JWT_SECRET / APP_ENV / SEED_DEMO_USER / UPLOAD_DIR 等）
+# 一律从 .env 读取：.env 不进 Git，但需进入构建上下文，由 COPY . . 放到工作目录。
+# UPLOAD_DIR 建议设为 /data/uploads，以匹配下方数据卷、避免容器重建丢文件。
 RUN mkdir -p /data/uploads
-ENV UPLOAD_DIR=/data/uploads
 VOLUME ["/data/uploads"]
 
 EXPOSE 8000
