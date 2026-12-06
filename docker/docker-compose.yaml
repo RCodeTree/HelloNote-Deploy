@@ -1,0 +1,47 @@
+services:
+  # Vue3
+  HelloNote-Frontend:
+    image: HelloNote-Frontend:1.0
+    container_name: HelloNote-Frontend
+    ports:
+      - "80:80"
+    volumes:
+      - ./:/app
+    command: npm run dev
+    depends_on:
+      - HelloNote-Backend
+    networks:
+      - HelloNote-Network
+  
+  # FastAPI
+  HelloNote-Backend:
+    image: HelloNote-Backend:1.0
+    container_name: HelloNote-Backend
+    ports:
+      - "8000:8000"
+    volumes:
+      - ./:/app
+    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+    depends_on:
+      - HelloNote-Database
+    networks:
+      - HelloNote-Network
+  
+  # MySQL
+  HelloNote-Database:
+    image: mysql:8.4.11
+    container_name: HelloNote-Database
+    restart: always
+    environment:
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
+      - MYSQL_DATABASE=${MYSQL_DATABASE}
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./data/db:/data/db
+    networks:
+      - HelloNote-Network
+
+  # 网络
+  HelloNote-Network:
+    driver: bridge
