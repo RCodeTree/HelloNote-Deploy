@@ -1,7 +1,7 @@
 services:
   # Vue3
   HelloNote-Frontend:
-    image: HelloNote-Frontend:1.0
+    image: hellonote-frontend:1.0
     container_name: HelloNote-Frontend
     restart: unless-stopped
     ports:
@@ -16,7 +16,7 @@ services:
   
   # FastAPI
   HelloNote-Backend:
-    image: HelloNote-Backend:1.0
+    image: hellonote-backend:1.0
     container_name: HelloNote-Backend
     restart: unless-stopped
     ports:
@@ -46,5 +46,6 @@ services:
       - HelloNote-Network
 
 # 网络
-HelloNote-Network:
-  driver: bridge
+networks:
+  HelloNote-Network:
+    driver: bridge
