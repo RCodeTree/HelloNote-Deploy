@@ -23,7 +23,14 @@ FROM nginx:alpine
 
 COPY --from=frontend_builder /HelloNote-Frontend/dist/ /usr/share/nginx/html/
 
+# dockerfile 中 expose 只声明端口，不做端口映射
+# 在 docker-compose 的 ports 中，会将 expose 的端口映射到宿主机
+EXPOSE 80
+
 # 健康检查
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
     CMD wget -qO- http://127.0.0.1/health >/dev/null || exit 1
 
+# nginx 默认以守护进程方式在后台运行，容器会因主进程退出而立即停止；
+# daemon off 让 nginx 以前台运行保持容器存活，并作为 PID 1 正确接收停止信号
+CMD ["nginx", "-g", "daemon off;"]
