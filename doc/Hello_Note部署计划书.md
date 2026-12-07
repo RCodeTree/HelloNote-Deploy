@@ -189,7 +189,7 @@ uv run uvicorn 项目中具体 main.py 所在的模块 --host 服务器IP地址 
 
 ### 2. 配置文件与环境变量
 #### 2.1 服务器内部基本项目结构 --- 后期的服务器配置
-`主路径: ~/`
+`主路径: /`
 ``` bash
 HelloNote/
 ├── HelloNote-Frontend
@@ -270,9 +270,10 @@ HelloNote/
 1. 
 2. 
 
-`主路径: ~/`
+`主路径: /`
+
 ``` bash
-Hello!Note/data
+HelloNote/data
 ├── uploads/ 
 |   └── avatars/
 ├── backups/ # 备份文件

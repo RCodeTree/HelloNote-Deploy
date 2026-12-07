@@ -3,11 +3,12 @@ services:
   HelloNote-Frontend:
     image: HelloNote-Frontend:1.0
     container_name: HelloNote-Frontend
+    restart: unless-stopped
     ports:
-      - "80:80"
+      - "80:80" # 映射端口80到容器端口80
     volumes:
-      - ./:/app
-    command: npm run dev
+      - /HelloNote/HelloNote-Deploy/nginx/nginx.conf:/etc/nginx/nginx.conf
+    command: pnpm start
     depends_on:
       - HelloNote-Backend
     networks:
@@ -17,11 +18,12 @@ services:
   HelloNote-Backend:
     image: HelloNote-Backend:1.0
     container_name: HelloNote-Backend
+    restart: unless-stopped
     ports:
       - "8000:8000"
     volumes:
-      - ./:/app
-    command: uvicorn main:app --host 0.0.0.0 --port 8000 --reload
+      - /HelloNote/data/uploads:/HelloNote-Backend/uploads
+    # command: uv run --no-sync uvicorn app.main:app --host 0.0.0.0 --port 8000 使用Dockerfile中的命令，这里不使用启动命令
     depends_on:
       - HelloNote-Database
     networks:
@@ -31,14 +33,15 @@ services:
   HelloNote-Database:
     image: mysql:8.4.11
     container_name: HelloNote-Database
-    restart: always
+    restart: unless-stopped
     environment:
       - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
       - MYSQL_DATABASE=${MYSQL_DATABASE}
     ports:
       - "3306:3306"
     volumes:
-      - ./data/db:/data/db
+      - /HelloNote/data/mysql/data:/var/lib/mysql      # 数据持久化（必须）
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql:ro   # 初始化脚本[reference:1]
     networks:
       - HelloNote-Network
 

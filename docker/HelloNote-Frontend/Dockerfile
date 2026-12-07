@@ -22,11 +22,8 @@ RUN pnpm build
 FROM nginx:alpine
 
 COPY --from=frontend_builder /HelloNote-Frontend/dist/ /usr/share/nginx/html/
-COPY nginx.conf /etc/nginx/nginx.conf
-EXPOSE 80
 
 # 健康检查
 HEALTHCHECK --interval=30s --timeout=3s --start-period=5s --retries=3 \
     CMD wget -qO- http://127.0.0.1/health >/dev/null || exit 1
 
-CMD ["nginx", "-g", "daemon off;"]
