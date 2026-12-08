@@ -1,7 +1,7 @@
 services:
   # Vue3
   HelloNote-Frontend:
-    image: hellonote-frontend:1.0
+    image: ghcr.io/rcodetree/hellonote-frontend:latest
     container_name: HelloNote-Frontend
     restart: unless-stopped
     ports:
@@ -16,7 +16,7 @@ services:
   
   # FastAPI
   HelloNote-Backend:
-    image: hellonote-backend:1.0
+    image: ghcr.io/rcodetree/hellonote-backend:latest
     container_name: HelloNote-Backend
     restart: unless-stopped
     ports:
