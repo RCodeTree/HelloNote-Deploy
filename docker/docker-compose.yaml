@@ -31,11 +31,11 @@ services:
   
   # MySQL
   HelloNote-Database:
-    image: mysql:8.4.11
+    image: ghcr.io/rcodetree/hellonote-database:latest
     container_name: HelloNote-Database
     restart: unless-stopped
     environment:
-      - MYSQL_ROOT_PASSWORD=WKR20041104
+      - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
       - MYSQL_DATABASE=hello_note
     ports:
       - "3306:3306"
