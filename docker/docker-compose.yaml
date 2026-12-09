@@ -17,7 +17,7 @@ services:
   
   # FastAPI
   HelloNote-Backend:
-    image: ghcr.io/rcodetree/hellonote-backend:426b757df91f21130b39c674bf5dc650cd5bf913
+    image: ghcr.io/rcodetree/hellonote-backend:ceda4cfddf654d9457cf507b3349b59c9109ce50
     container_name: HelloNote-Backend
     restart: unless-stopped
     env-file: hellonote.env
