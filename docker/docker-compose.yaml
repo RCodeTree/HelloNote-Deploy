@@ -8,7 +8,7 @@ services:
       - "80:80" # 映射端口80到容器端口80
     volumes:
       - /HelloNote/HelloNote-Deploy/nginx/nginx.conf:/etc/nginx/nginx.conf:ro   # 挂载Nginx配置文件到容器
-      - /HelloNote/data/logs:/var/log/nginx:ro   # 挂载日志目录到Nginx容器
+      - /HelloNote/data/logs:/var/log/nginx:rw   # 挂载日志目录到Nginx容器
     # command: pnpm start 这行不需要，因为Dockerfile中已经配置了启动命令，使用 Nginx 启动前端
     depends_on:
       - HelloNote-Backend
@@ -20,6 +20,7 @@ services:
     image: ghcr.io/rcodetree/hellonote-backend:426b757df91f21130b39c674bf5dc650cd5bf913
     container_name: HelloNote-Backend
     restart: unless-stopped
+    env-file: .env
     ports:
       - "8000:8000"
     volumes:
