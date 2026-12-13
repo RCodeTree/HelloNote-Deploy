@@ -25,9 +25,6 @@ ENV PATH=/HelloNote-Backend/.venv/bin:$PATH \
 # UPLOAD_DIR 建议设为 /data/uploads，以匹配下方数据卷、避免容器重建丢文件。
 # RUN mkdir -p /HelloNote-Backend/data/uploads
 
-# Dockerfile 里的 EXPOSE 只声明端口，不代表端口是公开的
-EXPOSE 8000 
-
 # 健康检查端点为 /api/v1/health
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
     CMD .venv/bin/python -c "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8000/api/v1/health', timeout=3)" || exit 1

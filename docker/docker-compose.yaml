@@ -40,8 +40,8 @@ services:
     environment:
       - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
       - MYSQL_DATABASE=hello_note
-    ports:
-      - "3306:3306"
+    # ports:
+    #   - "3306:3306"
     volumes:
       - /HelloNote/data/mysql/data:/var/lib/mysql  
       - /HelloNote/HelloNote-Data/v1/init.sql:/docker-entrypoint-initdb.d/init.sql   # 初始化脚本[reference:1]
