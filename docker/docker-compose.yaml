@@ -4,8 +4,8 @@ services:
     image: ghcr.io/rcodetree/hellonote-frontend:27d7a313f216188835ea35790d881462de828b2f
     container_name: HelloNote-Frontend
     restart: unless-stopped
-    # ports:
-    #   - "80:80" # 映射端口80到容器端口80
+    ports:
+      - "80:80" # 映射端口80到容器端口80
     volumes:
       - /HelloNote/HelloNote-Deploy/nginx/nginx.conf:/etc/nginx/nginx.conf:rw  # 挂载Nginx配置文件到容器
       - /HelloNote/data/logs:/var/log/nginx:rw   # 挂载日志目录到Nginx容器
