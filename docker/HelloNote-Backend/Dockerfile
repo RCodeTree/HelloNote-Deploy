@@ -18,7 +18,7 @@ COPY . .
 # 运行时优化（非应用配置，不覆盖 .env 中的业务配置）
 ENV PATH=/HelloNote-Backend/.venv/bin:$PATH \
     PYTHONDONTWRITEBYTECODE=1 \
-    PYTHONUNBUFFERED=1 \
+    PYTHONUNBUFFERED=1
 
 # 应用配置（DATABASE_URL / JWT_SECRET / APP_ENV / SEED_DEMO_USER / UPLOAD_DIR 等）
 # 一律从 .env 读取：.env 不进 Git，但需进入构建上下文，由 COPY . . 放到工作目录。
