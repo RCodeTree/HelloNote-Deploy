@@ -1,11 +1,11 @@
 services:
   # Vue3
   HelloNote-Frontend:
-    image: ghcr.io/rcodetree/hellonote-frontend:latest
+    image: ghcr.io/rcodetree/hellonote-frontend:27d7a313f216188835ea35790d881462de828b2f
     container_name: HelloNote-Frontend
     restart: unless-stopped
-    ports:
-      - "80:80" # 映射端口80到容器端口80
+    # ports:
+    #   - "80:80" # 映射端口80到容器端口80
     volumes:
       - /HelloNote/HelloNote-Deploy/nginx/nginx.conf:/etc/nginx/nginx.conf:rw  # 挂载Nginx配置文件到容器
       - /HelloNote/data/logs:/var/log/nginx:rw   # 挂载日志目录到Nginx容器
@@ -18,11 +18,11 @@ services:
   
   # FastAPI
   HelloNote-Backend:
-    image: ghcr.io/rcodetree/hellonote-backend:657cf94c9d76f6759a212db1745d208ec9c9b5d6
+    image: ghcr.io/rcodetree/hellonote-backend:d7c7c8e18cad7326630356c83b995540fe7934a8
     container_name: HelloNote-Backend
     restart: unless-stopped
-    ports:
-      - "8000:8000"
+    # ports:
+    #   - "8000:8000"
     volumes:
       - /HelloNote/data/uploads:/HelloNote-Backend/data/uploads
       - /HelloNote/HelloNote-Backend/.env:/HelloNote-Backend/.env:rw # 挂载.env文件到容器
@@ -40,8 +40,8 @@ services:
     environment:
       - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
       - MYSQL_DATABASE=hello_note
-    ports:
-      - "3306:3306"
+    # ports:
+    #   - "3306:3306"
     volumes:
       - /HelloNote/data/mysql/data:/var/lib/mysql  
       - /HelloNote/HelloNote-Data/v1/init.sql:/docker-entrypoint-initdb.d/init.sql   # 初始化脚本[reference:1]
