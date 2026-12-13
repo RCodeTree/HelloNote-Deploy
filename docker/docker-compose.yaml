@@ -21,8 +21,6 @@ services:
     image: ghcr.io/rcodetree/hellonote-backend:cc7b5e716d083dde709cb4d989d63c3bf5071f6c
     container_name: HelloNote-Backend
     restart: unless-stopped
-    # ports:
-    #   - "8000:8000"
     volumes:
       - /HelloNote/data/uploads:/HelloNote-Backend/data/uploads
       - /HelloNote/HelloNote-Backend/.env:/HelloNote-Backend/.env:rw # 挂载.env文件到容器
@@ -41,8 +39,6 @@ services:
     environment:
       - MYSQL_ROOT_PASSWORD=${MYSQL_ROOT_PASSWORD}
       - MYSQL_DATABASE=hello_note
-    # ports:
-    #   - "3306:3306"
     volumes:
       - /HelloNote/data/mysql/data:/var/lib/mysql  
       - /HelloNote/HelloNote-Data/v1/init.sql:/docker-entrypoint-initdb.d/init.sql   # 初始化脚本[reference:1]
